@@ -1,38 +1,53 @@
-# Klasyfikacja Nowotworów Piersi – Analiza Diagnostyczna
-## Opis projektu
+# Klasyfikacja Nowotworów Piersi 
 
-Celem projektu jest przewidywanie charakteru nowotworu (złośliwy lub łagodny) na podstawie cech geometrycznych jąder komórkowych. Analiza obejmuje pełną ścieżkę analizy – od wstępnej obróbki surowych danych (EDA), przez zaawansowaną wizualizację, aż po budowę i ewaluację modeli predykcyjnych.
-Dane
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/release/python-3100/)
 
-W projekcie wykorzystano zbiór Breast Cancer Wisconsin (Diagnostic) pochodzący z bazy UCI Machine Learning Repository. Dane zawierają 569 przypadków opisanych przez 30 cech numerycznych (m.in. promień, tekstura, obwód i pole powierzchni).
-## Wykorzystane technologie
+Projekt uczenia maszynowego, którego celem jest klasyfikacja nowotworów piersi (złośliwy vs łagodny) na podstawie danych klinicznych. Główny nacisk położono na optymalizację modelu pod kątem minimalizacji błędów krytycznych z perspektywy medycznej (False Negatives).
 
-  Język: Python
+## O Projekcie
 
-  Biblioteki: Pandas, NumPy, Matplotlib, Seaborn, Scikit-Learn
+Repozytorium prezentuje ewolucję projektu analitycznego – od eksploracyjnego skryptu zrealizowanego w zespole, po zrefaktoryzowany, ustrukturyzowany pipeline.
 
-## Kluczowe etapy analizy
+Celem refaktoryzacji było:
+*   **Separacja logiki:** Wydzielenie kodu do przetwarzania danych, modelowania i wizualizacji do dedykowanych modułów.
+*   **Poprawa czytelności:** Uczynienie notatnika analitycznego zwięzłym raportem z wyników, a nie miejscem na cały kod.
+*   **Re-ewaluacja modeli:** Ponowna ocena klasyfikatorów z jasnym kryterium biznesowym – maksymalizacją metryki **Recall (Czułość)**.
 
-  Eksploracyjna analiza danych (EDA): Wykonanie miar statystycznych, macierzy korelacji oraz analizy rozkładów w celu zrozumienia zależności między cechami.
+## Stos Technologiczny
+*   **Język:** Python 3.10+
+*   **Analiza Danych:** Pandas, NumPy
+*   **Uczenie Maszynowe:** Scikit-Learn
+*   **Wizualizacja:** Matplotlib, Seaborn
+*   **Narzędzia:** Jupyter Notebook
 
-  Selekcja cech: Identyfikacja parametrów o najwyższej zdolności separacji klas (np. radius_mean, concave points_mean) na podstawie analizy korelacji i wykresów punktowych.
+## Struktura Projektu
+Projekt został zorganizowany w sposób modułowy, aby oddzielić logikę od prezentacji wyników:
+```
+breast-cancer-classification/
+├── data/
+│   └── data.csv              # Surowe dane
+├── notebooks/
+│   └── final_analysis.ipynb # Notatnik z analizą i wizualizacją wyników
+├── src/
+│   ├── data_processing.py    # Moduł do wczytywania i czyszczenia danych
+├── .gitignore
+└── requirements.txt          
+```
 
-   Klasyfikacja (uczenie nadzorowane) przy użyciu trzech różnych algorytmów:
 
-   * k-Najbliższych Sąsiadów (k-NN) - klasyfikator oparty na odległościach.
 
-   * Naiwny Klasyfikator Bayesa (GaussianNB) - model probabilistyczny.
+## Analiza i Wyniki
 
-   * Drzewo Decyzyjne (Decision Tree) - model oparty na regułach.
+### 1. Eksploracyjna Analiza Danych (EDA)
+Analiza wykazała silną korelację między wieloma cechami geometrycznymi a diagnozą. Na tej podstawie do modelowania wybrano dwie cechy o wysokim potencjale separacji klas: `radius_mean` oraz `concave points_mean`.
 
-## Mierzenie efektów (Metryki)
-W diagnostyce medycznej sama dokładność (Accuracy) nie wystarcza. Kluczową miarą jest dla nas **Czułość** (Recall/Sensitivity), ponieważ zależy nam na minimalizacji błędu False Negative (sytuacja, gdy model uznaje osobę chorą za zdrową).
-* Czułość (Recall): Jaki procent chorych został poprawnie wykryty? (Im więcej, tym bezpieczniejszy model).
-* Precyzja (Precision): Jaki procent zdiagnozowanych jako chorzy faktycznie jest chorych?
+### 2. Modelowanie i Ewaluacja
+Porównano trzy algorytmy klasyfikacyjne: **k-NN**, **Naiwny Bayes** oraz **Drzewo Decyzyjne**.
 
-## Wnioski
-Cel projektu został zrealizowany – przeprowadzono pełną ścieżkę analityczną, od wstępnej obróbki surowych danych medycznych, przez ich wizualizację, aż po budowę modeli predykcyjnych.
+**Kluczowa metryka:** W diagnostyce medycznej priorytetem jest unikanie sytuacji, w której chory pacjent jest błędnie klasyfikowany jako zdrowy. Dlatego głównym celem była maksymalizacja **Czułości (Recall)**.
 
-Wykazano, że przy odpowiednim przygotowaniu danych, algorytmy uczenia maszynowego mogą stać się potężnym narzędziem wspomagającym odróżnianie zmian złośliwych od łagodnych. Ostatecznie wyłoniono model (drzewo decyzyjne), który spełnia kluczowy wymóg etyczny w medycynie: maksymalizuje bezpieczeństwo pacjenta poprzez minimalizację ryzyka przeoczenia choroby.
+### 3. Wnioski
+**Drzewo Decyzyjne** okazało się modelem o najlepszym profilu dla tego problemu. Osiągnęło **100% czułości (Recall)** na zbiorze testowym, co oznacza, że **prawidłowo zidentyfikowało wszystkie przypadki złośliwe**, minimalizując ryzyko błędu krytycznego. Mimo nieco niższej ogólnej dokładności (Accuracy) w porównaniu do innych modeli, jego zdolność do maksymalizacji bezpieczeństwa pacjenta czyni go optymalnym wyborem.
+
 
 
