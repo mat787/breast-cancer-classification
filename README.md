@@ -36,4 +36,3 @@ Cel projektu został zrealizowany – przeprowadzono pełną ścieżkę analityc
 Wykazano, że przy odpowiednim przygotowaniu danych, algorytmy uczenia maszynowego mogą stać się potężnym narzędziem wspomagającym odróżnianie zmian złośliwych od łagodnych. Ostatecznie wyłoniono model (drzewo decyzyjne), który spełnia kluczowy wymóg etyczny w medycynie: maksymalizuje bezpieczeństwo pacjenta poprzez minimalizację ryzyka przeoczenia choroby.
 
 
-Projekt zrealizowany w ramach przedmiotu „Podstawy Reprezentacji i Analizy Danych” na Politechnice Warszawskiej.
